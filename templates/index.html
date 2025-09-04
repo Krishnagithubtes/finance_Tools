@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Financial Calculator Suite</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>💰 Financial Calculator Suite</h1>
+        
+        <!-- Navigation Tabs -->
+        <div class="nav-tabs">
+            <button class="nav-tab active" onclick="showTab('overview')">🏠 Overview</button>
+        </div>
+
+        <!-- Overview Tab -->
+        <div id="overview" class="tab-content active">
+            <div style="text-align: center; margin-bottom: 40px;">
+                <div class="main-overview-card" onclick="toggleAllTools()">
+                    <div class="main-icon">📊</div>
+                    <h2>Financial Calculator Suite</h2>
+                    <p>Click to explore all financial tools and calculators</p>
+                    <div class="tools-count">
+                        <span class="count-badge">10 Tools Available</span>
+                    </div>
+                    <div class="expand-indicator" id="expandIndicator">
+                        <span>▼ Click to expand all tools</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- All Tools Container -->
+            <div id="allToolsContainer" class="all-tools-container" style="display: none;">
+                <div class="tools-header">
+                    <h3>🛠️ All Financial Tools</h3>
+                    <button class="close-tools-btn" onclick="toggleAllTools()">✖ Close</button>
+                </div>
+                
+                <div class="tools-grid">
+                    <div class="tool-item" onclick="showTab('emi')">
+                        <div class="tool-icon">🏠</div>
+                        <div class="tool-info">
+                            <h4>EMI Calculator</h4>
+                            <p>Calculate monthly loan payments</p>
+                            <div class="tool-features">
+                                <span>• Principal & Interest</span>
+                                <span>• Tenure Planning</span>
+                                <span>• Total Cost Analysis</span>
+                            </div>
+                        </div>
+                        <div class="tool-action">
+                            <button class="use-tool-btn">Use Tool →</button>
+                        </div>
+                    </div>
+                    
+                    <div class="tool-item" onclick="showTab('gst')">
+                        <div class="tool-icon">📊</div>
+                        <div class="tool-info">
+                            <h4>GST Calculator</h4>
+                            <p>Calculate tax and total amount</p>
+                            <div class="tool-features">
+                                <span>• Multiple GST Rates</span>
+                                <span>• Tax Breakdown</span>
+                                <span>• Final Amount</span>
+                            </div>
+                        </div>
+                        <div class="tool-action">
+                            <button class="use-tool-btn">Use Tool →</button>
+                        </div>
+                    </div>
+                    
+                    <div class="tool-item" onclick="showTab('fd')">
+                        <div class="tool-icon">💎</div>
+                        <div class="tool-info">
+                            <h4>FD Calculator</h4>
+                            <p>Fixed deposit maturity calculator</p>
+                            <div class="tool-features">
+                                <span>• Compound Interest</span>
+                                <span>• Maturity Amount</span>
+                                <span>• Interest Earned</span>
+                            </div>
+                        </div>
+                        <div class="tool-action">
+                            <button class="use-tool-btn">Use Tool →</button>
+                        </div>
+                    </div>
+                    
+                    <div class="tool-item" onclick="showTab('rd')">
+                        <div class="tool-icon">💰</div>
+                        <div class="tool-info">
+                            <h4>RD Calculator</h4>
+                            <p>Recurring deposit calculator</p>
+                            <div class="tool-features">
+                                <span>• Monthly Deposits</span>
+                                <span>• Maturity Planning</span>
+                                <span>• Interest Growth</span>
+                            </div>
+                        </div>
+                        <div class="tool-action">
+                            <button class="use-tool-btn">Use Tool →</button>
+                        </div>
+                    </div>
+                    
+                    <div class="tool-item" onclick="showTab('sip')">
+                        <div class="tool-icon">📈</div>
+                        <div class="tool-info">
+                            <h4>SIP Calculator</h4>
+                            <p>Systematic investment planning</p>
+                            <div class="tool-features">
+                                <span>• Monthly SIP</span>
+                                <span>• Expected Returns</span>
+                                <span>• Wealth Creation</span>
+                            </div>
+                        </div>
+                        <div class="tool-action">
+                            <button class="use-tool-btn">Use Tool →</button>
+                        </div>
+                    </div>
+                    
+                    <div class="tool-item" onclick="showTab('currency')">
+                        <div class="tool-icon">💱</div>
+                        <div class="tool-info">
+                            <h4>Currency Converter</h4>
+                            <p>Live exchange rates</p>
+                            <div class="tool-features">
+                                <span>• Multiple Currencies</span>
+                                <span>• Real-time Rates</span>
+                                <span>• Instant Conversion</span>
+                            </div>
+                        </div>
+                        <div class="tool-action">
+                            <button class="use-tool-btn">Use Tool →</button>
+                        </div>
+                    </div>
+                    
+                    <div class="tool-item" onclick="showTab('atm')">
+                        <div class="tool-icon">🏧</div>
+                        <div class="tool-info">
+                            <h4>ATM Finder</h4>
+                            <p>Find nearby ATMs with map</p>
+                            <div class="tool-features">
+                                <span>• Location Search</span>
+                                <span>• Google Maps</span>
+                                <span>• Directions & Status</span>
+                            </div>
+                        </div>
+                        <div class="tool-action">
+                            <button class="use-tool-btn">Use Tool →</button>
+                        </div>
+                    </div>
+                    
+                    <div class="tool-item" onclick="showTab('loan')">
+                        <div class="tool-icon">💳</div>
+                        <div class="tool-info">
+                            <h4>Loan Eligibility</h4>
+                            <p>Check loan eligibility</p>
+                            <div class="tool-features">
+                                <span>• Income Analysis</span>
+                                <span>• EMI Affordability</span>
+                                <span>• Debt Ratio</span>
+                            </div>
+                        </div>
+                        <div class="tool-action">
+                            <button class="use-tool-btn">Use Tool →</button>
+                        </div>
+                    </div>
+                    
+                    <div class="tool-item" onclick="showTab('compare')">
+                        <div class="tool-icon">📈</div>
+                        <div class="tool-info">
+                            <h4>Loan Comparison</h4>
+                            <p>Compare multiple loan offers</p>
+                            <div class="tool-features">
+                                <span>• Multi-Bank Compare</span>
+                                <span>• EMI Analysis</span>
+                                <span>• Best Option Ranking</span>
+                            </div>
+                        </div>
+                        <div class="tool-action">
+                            <button class="use-tool-btn">Use Tool →</button>
+                        </div>
+                    </div>
+                    
+                    <div class="tool-item" onclick="showTab('holidays')">
+                        <div class="tool-icon">📅</div>
+                        <div class="tool-info">
+                            <h4>Bank Holidays</h4>
+                            <p>Banking holiday calendar</p>
+                            <div class="tool-features">
+                                <span>• Year-wise Holidays</span>
+                                <span>• Festival Dates</span>
+                                <span>• Banking Schedule</span>
+                            </div>
+                        </div>
+                        <div class="tool-action">
+                            <button class="use-tool-btn">Use Tool →</button>
+                        </div>
+                    </div>
+                    
+                    <div class="tool-item" onclick="showTab('credit')">
+                        <div class="tool-icon">⭐</div>
+                        <div class="tool-info">
+                            <h4>Credit Score Check</h4>
+                            <p>Bank-verified credit scoring</p>
+                            <div class="tool-features">
+                                <span>• Bank Verification</span>
+                                <span>• Real-time Score</span>
+                                <span>• Credit Analysis</span>
+                            </div>
+                        </div>
+                        <div class="tool-action">
+                            <button class="use-tool-btn">Use Tool →</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- EMI Calculator Tab -->
+        <div id="emi" class="tab-content">
+            <div class="single-calculator">
+                <button class="back-btn" onclick="showTab('overview')">← Back to Overview</button>
+                <h2>🏠 EMI Calculator</h2>
+                <div class="input-group">
+                    <label>Principal Amount (₹)</label>
+                    <input type="number" id="emi_principal" value="1000000">
+                </div>
+                <div class="input-group">
+                    <label>Interest Rate (% per annum)</label>
+                    <input type="number" id="emi_rate" value="8.5" step="0.1">
+                </div>
+                <div class="input-group">
+                    <label>Loan Tenure (Months)</label>
+                    <input type="number" id="emi_tenure" value="240">
+                </div>
+                <button class="calculate-btn" onclick="calculateEMI()">Calculate EMI</button>
+                <div id="emi_result" class="result-card"></div>
+            </div>
+        </div>
+
+        <!-- GST Calculator Tab -->
+        <div id="gst" class="tab-content">
+            <div class="single-calculator">
+                <button class="back-btn" onclick="showTab('overview')">← Back to Overview</button>
+                <h2>📊 GST Calculator</h2>
+                <div class="input-group">
+                    <label>Amount (₹)</label>
+                    <input type="number" id="gst_amount" value="10000">
+                </div>
+                <div class="input-group">
+                    <label>GST Rate (%)</label>
+                    <input type="number" id="gst_rate" value="18">
+                </div>
+                <button class="calculate-btn" onclick="calculateGST()">Calculate GST</button>
+                <div id="gst_result" class="result-card"></div>
+            </div>
+        </div>
+
+        <!-- FD Calculator Tab -->
+        <div id="fd" class="tab-content">
+            <div class="single-calculator">
+                <button class="back-btn" onclick="showTab('overview')">← Back to Overview</button>
+                <h2>💎 FD Calculator</h2>
+                <div class="input-group">
+                    <label>Principal Amount (₹)</label>
+                    <input type="number" id="fd_principal" value="100000">
+                </div>
+                <div class="input-group">
+                    <label>Interest Rate (% per annum)</label>
+                    <input type="number" id="fd_rate" value="6.5" step="0.1">
+                </div>
+                <div class="input-group">
+                    <label>Time Period (Years)</label>
+                    <input type="number" id="fd_time" value="5">
+                </div>
+                <button class="calculate-btn" onclick="calculateFD()">Calculate Maturity</button>
+                <div id="fd_result" class="result-card"></div>
+            </div>
+        </div>
+
+        <!-- RD Calculator Tab -->
+        <div id="rd" class="tab-content">
+            <div class="single-calculator">
+                <button class="back-btn" onclick="showTab('overview')">← Back to Overview</button>
+                <h2>💰 RD Calculator</h2>
+                <div class="input-group">
+                    <label>Monthly Investment (₹)</label>
+                    <input type="number" id="rd_monthly" value="5000">
+                </div>
+                <div class="input-group">
+                    <label>Interest Rate (% per annum)</label>
+                    <input type="number" id="rd_rate" value="6.8" step="0.1">
+                </div>
+                <div class="input-group">
+                    <label>Time Period (Months)</label>
+                    <input type="number" id="rd_tenure" value="60">
+                </div>
+                <button class="calculate-btn" onclick="calculateRD()">Calculate Maturity</button>
+                <div id="rd_result" class="result-card"></div>
+            </div>
+        </div>
+
+        <!-- SIP Calculator Tab -->
+        <div id="sip" class="tab-content">
+            <div class="single-calculator">
+                <button class="back-btn" onclick="showTab('overview')">← Back to Overview</button>
+                <h2>📈 SIP Calculator</h2>
+                <div class="input-group">
+                    <label>Monthly Investment (₹)</label>
+                    <input type="number" id="sip_monthly" value="10000">
+                </div>
+                <div class="input-group">
+                    <label>Expected Return (% per annum)</label>
+                    <input type="number" id="sip_rate" value="12" step="0.1">
+                </div>
+                <div class="input-group">
+                    <label>Investment Period (Years)</label>
+                    <input type="number" id="sip_years" value="15">
+                </div>
+                <button class="calculate-btn" onclick="calculateSIP()">Calculate Returns</button>
+                <div id="sip_result" class="result-card"></div>
+            </div>
+        </div>
+
+        <!-- Currency Converter Tab -->
+        <div id="currency" class="tab-content">
+            <div class="single-calculator">
+                <button class="back-btn" onclick="showTab('overview')">← Back to Overview</button>
+                <h2>💱 Currency Converter</h2>
+                <div class="input-group">
+                    <label>From Currency</label>
+                    <input type="text" id="curr_from" value="USD">
+                </div>
+                <div class="input-group">
+                    <label>To Currency</label>
+                    <input type="text" id="curr_to" value="INR">
+                </div>
+                <div class="input-group">
+                    <label>Amount</label>
+                    <input type="number" id="curr_amount" value="100">
+                </div>
+                <button class="calculate-btn" onclick="convertCurrency()">Convert Currency</button>
+                <div id="curr_result" class="result-card"></div>
+            </div>
+        </div>
+
+        <!-- ATM Finder Tab -->
+        <div id="atm" class="tab-content">
+            <div class="single-calculator">
+                <button class="back-btn" onclick="showTab('overview')">← Back to Overview</button>
+                <h2>🏧 ATM Finder</h2>
+                <div class="input-group">
+                    <label>Your Location (City/Area/Landmark)</label>
+                    <input type="text" id="location" placeholder="Enter city, area, or landmark" value="">
+                    <small style="color: #666; font-size: 12px;">Examples: Mumbai, Connaught Place Delhi, Koramangala Bangalore, Anna Nagar Chennai</small>
+                </div>
+                <button class="calculate-btn" onclick="findATMs()">Find Nearby ATMs</button>
+                <div id="atm_result" class="result-card"></div>
+                <div id="map" style="height: 300px; margin-top: 20px; border-radius: 15px;"></div>
+            </div>
+        </div>
+
+        <!-- Loan Eligibility Tab -->
+        <div id="loan" class="tab-content">
+            <div class="single-calculator">
+                <button class="back-btn" onclick="showTab('overview')">← Back to Overview</button>
+                <h2>💳 Loan Eligibility Calculator</h2>
+                <div class="input-group">
+                    <label>Monthly Income (₹)</label>
+                    <input type="number" id="monthly_income" value="75000">
+                </div>
+                <div class="input-group">
+                    <label>Existing EMI (₹)</label>
+                    <input type="number" id="existing_emi" value="5000">
+                </div>
+                <div class="input-group">
+                    <label>Interest Rate (% per annum)</label>
+                    <input type="number" id="loan_rate" value="9.5" step="0.1">
+                </div>
+                <div class="input-group">
+                    <label>Loan Tenure (Years)</label>
+                    <input type="number" id="loan_tenure" value="20">
+                </div>
+                <button class="calculate-btn" onclick="calculateLoanEligibility()">Check Eligibility</button>
+                <div id="loan_eligibility_result" class="result-card"></div>
+            </div>
+        </div>
+
+        <!-- Loan Comparison Tab -->
+        <div id="compare" class="tab-content">
+            <div class="single-calculator">
+                <button class="back-btn" onclick="showTab('overview')">← Back to Overview</button>
+                <h2>📈 Loan Comparison Tool</h2>
+                <div class="input-group">
+                    <label>Number of Loans to Compare</label>
+                    <select id="loan_count" onchange="generateLoanInputs()" style="width: 100%; padding: 15px; border: 2px solid #e1e5e9; border-radius: 10px;">
+                        <option value="2">2 Loans</option>
+                        <option value="3">3 Loans</option>
+                        <option value="4">4 Loans</option>
+                        <option value="5">5 Loans</option>
+                    </select>
+                </div>
+                <div id="loan_inputs"></div>
+                <button class="calculate-btn" onclick="compareLoanOffers()">Compare Loans</button>
+                <div id="loan_compare_result" class="result-card"></div>
+            </div>
+        </div>
+
+        <!-- Bank Holidays Tab -->
+        <div id="holidays" class="tab-content">
+            <div class="single-calculator">
+                <button class="back-btn" onclick="showTab('overview')">← Back to Overview</button>
+                <h2>📅 Bank Holidays Calendar</h2>
+                <div class="input-group">
+                    <label>Select Year</label>
+                    <select id="holiday_year" style="width: 100%; padding: 15px; border: 2px solid #e1e5e9; border-radius: 10px;">
+                        <option value="2024">2024</option>
+                        <option value="2025" selected>2025</option>
+                        <option value="2026">2026</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>Select Month (Optional)</label>
+                    <select id="holiday_month" style="width: 100%; padding: 15px; border: 2px solid #e1e5e9; border-radius: 10px;">
+                        <option value="">All Months</option>
+                        <option value="1">January</option>
+                        <option value="2">February</option>
+                        <option value="3">March</option>
+                        <option value="4">April</option>
+                        <option value="5">May</option>
+                        <option value="6">June</option>
+                        <option value="7">July</option>
+                        <option value="8">August</option>
+                        <option value="9">September</option>
+                        <option value="10">October</option>
+                        <option value="11">November</option>
+                        <option value="12">December</option>
+                    </select>
+                </div>
+                <button class="calculate-btn" onclick="getBankHolidays()">Get Bank Holidays</button>
+                <div id="holidays_result" class="result-card"></div>
+            </div>
+        </div>
+
+        <!-- Credit Score Checker Tab -->
+        <div id="credit" class="tab-content">
+            <div class="single-calculator">
+                <button class="back-btn" onclick="showTab('overview')">← Back to Overview</button>
+                <h2>⭐ Credit Score Check via Bank Verification</h2>
+                <div class="input-group">
+                    <label>Bank Name</label>
+                    <select id="bank_name" style="width: 100%; padding: 15px; border: 2px solid #e1e5e9; border-radius: 10px;">
+                        <option value="">Select Bank</option>
+                        <option value="State Bank of India (SBI)">State Bank of India (SBI)</option>
+                        <option value="HDFC Bank">HDFC Bank</option>
+                        <option value="ICICI Bank">ICICI Bank</option>
+                        <option value="Axis Bank">Axis Bank</option>
+                        <option value="Punjab National Bank (PNB)">Punjab National Bank (PNB)</option>
+                        <option value="Bank of India (BOI)">Bank of India (BOI)</option>
+                        <option value="Canara Bank">Canara Bank</option>
+                        <option value="Union Bank of India">Union Bank of India</option>
+                        <option value="Bank of Baroda (BOB)">Bank of Baroda (BOB)</option>
+                        <option value="Kotak Mahindra Bank">Kotak Mahindra Bank</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>Account Number</label>
+                    <input type="text" id="account_number" placeholder="Enter your bank account number" maxlength="18">
+                </div>
+                <div class="input-group">
+                    <label>PAN Card Number</label>
+                    <input type="text" id="pan_card" placeholder="ABCDE1234F" maxlength="10" style="text-transform: uppercase;">
+                </div>
+                <div class="input-group">
+                    <label>Mobile Number</label>
+                    <input type="text" id="mobile_number" placeholder="9876543210" maxlength="10">
+                </div>
+                <small style="color: #666; font-size: 12px; display: block; margin-bottom: 15px;">
+                    🔒 Your details are sent directly to bank servers for real-time verification. Credit score is fetched live from credit bureaus.
+                </small>
+                <button class="calculate-btn" onclick="checkCreditScoreBank()">Verify & Check Credit Score</button>
+                <div id="credit_result" class="result-card"></div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        function showTab(tabName) {
+            // Hide all tab contents
+            const tabContents = document.querySelectorAll('.tab-content');
+            tabContents.forEach(tab => {
+                tab.classList.remove('active');
+            });
+
+            // Remove active class from all nav tabs
+            const navTabs = document.querySelectorAll('.nav-tab');
+            navTabs.forEach(tab => {
+                tab.classList.remove('active');
+            });
+
+            // Show selected tab content
+            document.getElementById(tabName).classList.add('active');
+
+            // Add active class to corresponding nav tab
+            const targetNavTab = Array.from(navTabs).find(tab => 
+                tab.onclick && tab.onclick.toString().includes(tabName)
+            );
+            if (targetNavTab) {
+                targetNavTab.classList.add('active');
+            }
+            
+            // Hide tools container when switching to non-overview tabs
+            if (tabName !== 'overview') {
+                const toolsContainer = document.getElementById('allToolsContainer');
+                const expandIndicator = document.getElementById('expandIndicator');
+                if (toolsContainer) {
+                    toolsContainer.style.display = 'none';
+                    if (expandIndicator) {
+                        expandIndicator.innerHTML = '<span>▼ Click to expand all tools</span>';
+                    }
+                }
+            }
+        }
+
+        async function calculateEMI() {
+            const p = document.getElementById('emi_principal').value;
+            const r = document.getElementById('emi_rate').value;
+            const t = document.getElementById('emi_tenure').value;
+            
+            try {
+                const response = await fetch(`/emi?principal=${p}&rate=${r}&tenure_months=${t}`);
+                const data = await response.json();
+                
+                if (data.error) {
+                    showError('emi_result', data.error);
+                    return;
+                }
+                
+                const totalAmount = data.emi * t;
+                const totalInterest = totalAmount - p;
+                
+                document.getElementById('emi_result').innerHTML = `
+                    <strong>💰 Monthly EMI: ₹${data.emi.toLocaleString()}</strong><br>
+                    📊 Total Amount: ₹${totalAmount.toLocaleString()}<br>
+                    📈 Total Interest: ₹${totalInterest.toLocaleString()}<br>
+                    📅 Tenure: ${t} months
+                `;
+                resetResultStyle('emi_result');
+            } catch (error) {
+                showError('emi_result', 'Network error occurred');
+            }
+        }
+
+        async function calculateGST() {
+            const amount = document.getElementById('gst_amount').value;
+            const rate = document.getElementById('gst_rate').value;
+            
+            try {
+                const response = await fetch(`/gst?amount=${amount}&rate=${rate}`);
+                const data = await response.json();
+                
+                if (data.error) {
+                    showError('gst_result', data.error);
+                    return;
+                }
+                
+                document.getElementById('gst_result').innerHTML = `
+                    <strong>💰 GST Amount: ₹${data.gst.toLocaleString()}</strong><br>
+                    📊 Base Amount: ₹${data.base_amount.toLocaleString()}<br>
+                    🧾 Total Amount: ₹${data.total.toLocaleString()}<br>
+                    📈 GST Rate: ${rate}%
+                `;
+                resetResultStyle('gst_result');
+            } catch (error) {
+                showError('gst_result', 'Network error occurred');
+            }
+        }
+
+        async function calculateFD() {
+            const p = document.getElementById('fd_principal').value;
+            const r = document.getElementById('fd_rate').value;
+            const t = document.getElementById('fd_time').value;
+            
+            try {
+                const response = await fetch(`/fd?principal=${p}&rate=${r}&time_years=${t}`);
+                const data = await response.json();
+                
+                if (data.error) {
+                    showError('fd_result', data.error);
+                    return;
+                }
+                
+                document.getElementById('fd_result').innerHTML = `
+                    <strong>💎 Maturity Amount: ₹${data.maturity_amount.toLocaleString()}</strong><br>
+                    💰 Principal: ₹${data.principal.toLocaleString()}<br>
+                    📈 Interest Earned: ₹${data.interest_earned.toLocaleString()}<br>
+                    📅 Duration: ${t} years
+                `;
+                resetResultStyle('fd_result');
+            } catch (error) {
+                showError('fd_result', 'Network error occurred');
+            }
+        }
+
+        async function calculateRD() {
+            const monthly = document.getElementById('rd_monthly').value;
+            const rate = document.getElementById('rd_rate').value;
+            const tenure = document.getElementById('rd_tenure').value;
+            
+            try {
+                const response = await fetch(`/rd?monthly=${monthly}&rate=${rate}&tenure_months=${tenure}`);
+                const data = await response.json();
+                
+                if (data.error) {
+                    showError('rd_result', data.error);
+                    return;
+                }
+                
+                document.getElementById('rd_result').innerHTML = `
+                    <strong>💰 Maturity Amount: ₹${data.maturity_amount.toLocaleString()}</strong><br>
+                    💵 Total Invested: ₹${data.total_invested.toLocaleString()}<br>
+                    📈 Interest Earned: ₹${data.interest_earned.toLocaleString()}<br>
+                    📅 Duration: ${tenure} months
+                `;
+                resetResultStyle('rd_result');
+            } catch (error) {
+                showError('rd_result', 'Network error occurred');
+            }
+        }
+
+        async function calculateSIP() {
+            const monthly = document.getElementById('sip_monthly').value;
+            const rate = document.getElementById('sip_rate').value;
+            const years = document.getElementById('sip_years').value;
+            
+            try {
+                const response = await fetch(`/sip?monthly=${monthly}&rate=${rate}&years=${years}`);
+                const data = await response.json();
+                
+                if (data.error) {
+                    showError('sip_result', data.error);
+                    return;
+                }
+                
+                document.getElementById('sip_result').innerHTML = `
+                    <strong>📈 Final Amount: ₹${data.maturity.toLocaleString()}</strong><br>
+                    💵 Total Invested: ₹${data.invested.toLocaleString()}<br>
+                    💰 Total Gains: ₹${data.gains.toLocaleString()}<br>
+                    📅 Duration: ${data.months} months
+                `;
+                resetResultStyle('sip_result');
+            } catch (error) {
+                showError('sip_result', 'Network error occurred');
+            }
+        }
+
+        async function convertCurrency() {
+            const from = document.getElementById('curr_from').value;
+            const to = document.getElementById('curr_to').value;
+            const amount = document.getElementById('curr_amount').value;
+            
+            try {
+                const response = await fetch(`/currency?from=${from}&to=${to}&amount=${amount}`);
+                const data = await response.json();
+                
+                if (data.error) {
+                    showError('curr_result', data.error);
+                    return;
+                }
+                
+                document.getElementById('curr_result').innerHTML = `
+                    <strong>💱 ${data.amount} ${data.from_currency} = ${data.converted} ${data.to_currency}</strong><br>
+                    📊 Exchange Rate: 1 ${data.from_currency} = ${data.exchange_rate} ${data.to_currency}
+                `;
+                resetResultStyle('curr_result');
+            } catch (error) {
+                showError('curr_result', 'Network error occurred');
+            }
+        }
+
+        async function findATMs() {
+            const location = document.getElementById('location').value.trim();
+            
+            if (!location) {
+                showError('atm_result', 'Please enter a location');
+                return;
+            }
+            
+            try {
+                const response = await fetch(`/atm_finder?location=${location}`);
+                const data = await response.json();
+                
+                if (data.error) {
+                    showError('atm_result', data.error);
+                    return;
+                }
+                
+                if (data.atms && data.atms.length > 0) {
+                    let atmList = `<strong>📍 Found ${data.total_found} ATMs near ${data.center}</strong><br><br>`;
+                    
+                    data.atms.slice(0, 8).forEach((atm, index) => {
+                        let statusColor = atm.status === 'Active' ? '#28a745' : 
+                                        atm.status === 'Temporarily Closed' ? '#ffc107' : '#dc3545';
+                        let statusIcon = atm.status === 'Active' ? '✅' : 
+                                       atm.status === 'Temporarily Closed' ? '⚠️' : '❌';
+                        let timeIcon = atm.available_24x7 ? '🔄 24x7' : '🕰️ Limited Hours';
+                        
+                        atmList += `
+                            <div style="margin-bottom: 15px; padding: 12px; background: rgba(255,255,255,0.1); border-radius: 8px; border-left: 4px solid ${statusColor};">
+                                <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 5px;">
+                                    <strong>🏧 ${atm.name}</strong>
+                                    <span style="background: ${statusColor}; color: white; padding: 2px 8px; border-radius: 10px; font-size: 10px;">
+                                        ${atm.distance}
+                                    </span>
+                                </div>
+                                <small>📍 ${atm.address}</small><br>
+                                <small>📱 ${atm.phone}</small><br>
+                                <div style="margin-top: 5px;">
+                                    <small style="color: ${statusColor};">${statusIcon} ${atm.status}</small> | 
+                                    <small>${timeIcon}</small>
+                                </div>
+                                <small>💳 ${atm.services.slice(0, 3).join(', ')}</small><br>
+                                <div style="margin-top: 8px;">
+                                    <button onclick="getDirections('${location}', '${atm.address}', '${atm.name}')" 
+                                            style="background: #007bff; color: white; border: none; padding: 4px 8px; 
+                                                   border-radius: 12px; font-size: 10px; cursor: pointer; margin-right: 5px;">
+                                        🗺️ Directions
+                                    </button>
+                                    <button onclick="window.open('tel:${atm.phone}', '_self')" 
+                                            style="background: #28a745; color: white; border: none; padding: 4px 8px; 
+                                                   border-radius: 12px; font-size: 10px; cursor: pointer;">
+                                        📞 Call
+                                    </button>
+                                </div>
+                            </div>
+                        `;
+                    });
+                    
+                    if (data.atms.length > 8) {
+                        atmList += `<small>...and ${data.atms.length - 8} more ATMs</small>`;
+                    }
+                    
+                    document.getElementById('atm_result').innerHTML = atmList;
+                    resetResultStyle('atm_result');
+                    
+                    initMap(data.center, data.atms);
+                } else {
+                    showError('atm_result', 'No ATMs found in this location');
+                }
+                
+            } catch (error) {
+                showError('atm_result', 'Network error occurred while searching ATMs');
+            }
+        }
+
+        function initMap(center, atms) {
+            const mapDiv = document.getElementById('map');
+            
+            let nearestAtms = atms.slice(0, 4);
+            let atmButtons = nearestAtms.map((atm, index) => {
+                let statusIcon = atm.status === 'Active' ? '✅' : 
+                               atm.status === 'Temporarily Closed' ? '⚠️' : '❌';
+                return `
+                    <button onclick="getDirections('${center}', '${atm.address}', '${atm.name}')" 
+                            style="background: rgba(255,255,255,0.2); border: none; color: white; padding: 8px 12px; 
+                                   border-radius: 15px; font-size: 11px; margin: 3px; cursor: pointer; 
+                                   transition: all 0.3s ease;"
+                            onmouseover="this.style.background='rgba(255,255,255,0.3)'"
+                            onmouseout="this.style.background='rgba(255,255,255,0.2)'">
+                        ${statusIcon} ${atm.name} - ${atm.distance}
+                    </button>
+                `;
+            }).join('');
+            
+            mapDiv.innerHTML = `
+                <div style="background: linear-gradient(45deg, #4CAF50, #45a049); color: white; padding: 20px; text-align: center; border-radius: 15px; height: 100%;">
+                    <h3>🗺️ Interactive ATM Map</h3>
+                    <p>📍 ${atms.length} ATMs found near <strong>${center}</strong></p>
+                    
+                    <div style="margin: 15px 0;">
+                        <button onclick="openGoogleMaps('${center}', 'atm')" 
+                                style="background: #fff; color: #4CAF50; border: none; padding: 10px 20px; 
+                                       border-radius: 25px; font-weight: bold; cursor: pointer; margin: 5px;"
+                                onmouseover="this.style.background='#f0f0f0'"
+                                onmouseout="this.style.background='#fff'">
+                            🗺️ Open in Google Maps
+                        </button>
+                        <button onclick="getCurrentLocation()" 
+                                style="background: rgba(255,255,255,0.2); color: white; border: 1px solid white; 
+                                       padding: 10px 20px; border-radius: 25px; cursor: pointer; margin: 5px;"
+                                onmouseover="this.style.background='rgba(255,255,255,0.3)'"
+                                onmouseout="this.style.background='rgba(255,255,255,0.2)'">
+                            📍 Use My Location
+                        </button>
+                    </div>
+                    
+                    <p style="font-size: 0.9em; margin: 10px 0;">Click ATM for directions:</p>
+                    <div style="display: flex; flex-wrap: wrap; gap: 5px; justify-content: center;">
+                        ${atmButtons}
+                    </div>
+                    
+                    <div style="margin-top: 15px; font-size: 0.8em; opacity: 0.9;">
+                        ✅ Active | ⚠️ Temp. Closed | ❌ Under Maintenance
+                    </div>
+                </div>
+            `;
+        }
+        
+        function openGoogleMaps(location, searchType) {
+            const query = `${searchType} near ${location}`;
+            const url = `https://www.google.com/maps/search/${encodeURIComponent(query)}`;
+            window.open(url, '_blank');
+        }
+        
+        function getDirections(from, to, atmName) {
+            const url = `https://www.google.com/maps/dir/${encodeURIComponent(from)}/${encodeURIComponent(to)}`;
+            window.open(url, '_blank');
+            
+            // Show confirmation message
+            const mapDiv = document.getElementById('map');
+            const originalContent = mapDiv.innerHTML;
+            
+            mapDiv.innerHTML = `
+                <div style="background: linear-gradient(45deg, #28a745, #20c997); color: white; padding: 30px; text-align: center; border-radius: 15px; height: 100%;">
+                    <h3>🗺️ Directions Opened</h3>
+                    <p>📍 Getting directions to <strong>${atmName}</strong></p>
+                    <p style="font-size: 0.9em; margin: 15px 0;">Google Maps has opened in a new tab with turn-by-turn directions.</p>
+                    <button onclick="document.getElementById('map').innerHTML = \`${originalContent.replace(/`/g, '\\`')}\`" 
+                            style="background: white; color: #28a745; border: none; padding: 10px 20px; 
+                                   border-radius: 25px; font-weight: bold; cursor: pointer;">
+                        ← Back to ATM Map
+                    </button>
+                </div>
+            `;
+            
+            // Auto-restore after 3 seconds
+            setTimeout(() => {
+                if (mapDiv.innerHTML.includes('Directions Opened')) {
+                    mapDiv.innerHTML = originalContent;
+                }
+            }, 3000);
+        }
+        
+        function getCurrentLocation() {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(
+                    function(position) {
+                        const lat = position.coords.latitude;
+                        const lng = position.coords.longitude;
+                        
+                        // Use reverse geocoding to get address (simplified)
+                        document.getElementById('location').value = `${lat.toFixed(4)}, ${lng.toFixed(4)}`;
+                        
+                        // Show success message
+                        const mapDiv = document.getElementById('map');
+                        const originalContent = mapDiv.innerHTML;
+                        
+                        mapDiv.innerHTML = `
+                            <div style="background: linear-gradient(45deg, #17a2b8, #138496); color: white; padding: 30px; text-align: center; border-radius: 15px; height: 100%;">
+                                <h3>📍 Location Detected</h3>
+                                <p>Your current location has been set!</p>
+                                <p style="font-size: 0.9em;">Coordinates: ${lat.toFixed(4)}, ${lng.toFixed(4)}</p>
+                                <button onclick="findATMs()" 
+                                        style="background: white; color: #17a2b8; border: none; padding: 10px 20px; 
+                                               border-radius: 25px; font-weight: bold; cursor: pointer; margin: 10px;">
+                                    🔍 Find ATMs Near Me
+                                </button>
+                            </div>
+                        `;
+                        
+                        setTimeout(() => {
+                            if (mapDiv.innerHTML.includes('Location Detected')) {
+                                mapDiv.innerHTML = originalContent;
+                            }
+                        }, 2000);
+                    },
+                    function(error) {
+                        alert('Unable to get your location. Please enter it manually.');
+                    }
+                );
+            } else {
+                alert('Geolocation is not supported by this browser.');
+            }
+        }
+
+        async function calculateLoanEligibility() {
+            const income = document.getElementById('monthly_income').value;
+            const existingEmi = document.getElementById('existing_emi').value;
+            const rate = document.getElementById('loan_rate').value;
+            const tenure = document.getElementById('loan_tenure').value;
+            
+            try {
+                const response = await fetch(`/loan_eligibility?income=${income}&existing_emi=${existingEmi}&rate=${rate}&tenure=${tenure}`);
+                const data = await response.json();
+                
+                if (data.error) {
+                    showError('loan_eligibility_result', data.error);
+                    return;
+                }
+                
+                let statusEmoji = data.status.includes('Eligible') ? '✅' : '❌';
+                
+                document.getElementById('loan_eligibility_result').innerHTML = `
+                    <strong>💳 Eligible Amount: ₹${data.eligible_amount.toLocaleString()}</strong><br>
+                    💰 Available EMI: ₹${data.available_emi.toLocaleString()}<br>
+                    📊 Debt-to-Income: ${data.debt_to_income_ratio}%<br>
+                    ${statusEmoji} Status: ${data.status}
+                `;
+                resetResultStyle('loan_eligibility_result');
+            } catch (error) {
+                showError('loan_eligibility_result', 'Network error occurred');
+            }
+        }
+
+
+        
+        function showError(elementId, message) {
+            const element = document.getElementById(elementId);
+            element.innerHTML = `<strong style="color: #dc3545">❌ ${message}</strong>`;
+            element.style.background = 'linear-gradient(135deg, #f8d7da 0%, #f5c6cb 100%)';
+            element.style.borderLeft = '5px solid #dc3545';
+            element.style.color = '#721c24';
+        }
+        
+        function resetResultStyle(elementId) {
+            const element = document.getElementById(elementId);
+            element.style.background = 'linear-gradient(135deg, #e8f5e8 0%, #f0f8f0 100%)';
+            element.style.borderLeft = '5px solid #28a745';
+            element.style.color = '#155724';
+        }
+        
+        function generateLoanInputs() {
+            const count = parseInt(document.getElementById('loan_count').value);
+            const container = document.getElementById('loan_inputs');
+            
+            let html = '';
+            for (let i = 1; i <= count; i++) {
+                html += `
+                    <div style="margin: 20px 0; padding: 15px; border: 1px solid #ddd; border-radius: 10px; background: #f9f9f9;">
+                        <h4>Loan ${i}</h4>
+                        <div class="input-group">
+                            <label>Bank Name</label>
+                            <input type="text" id="bank_${i}" placeholder="e.g., SBI, HDFC, ICICI" value="Bank ${i}">
+                        </div>
+                        <div class="input-group">
+                            <label>Principal Amount (₹)</label>
+                            <input type="number" id="principal_${i}" value="1000000">
+                        </div>
+                        <div class="input-group">
+                            <label>Interest Rate (% per annum)</label>
+                            <input type="number" id="rate_${i}" value="${8 + i}" step="0.1">
+                        </div>
+                        <div class="input-group">
+                            <label>Tenure (Months)</label>
+                            <input type="number" id="tenure_${i}" value="240">
+                        </div>
+                    </div>
+                `;
+            }
+            
+            container.innerHTML = html;
+        }
+        
+        async function compareLoanOffers() {
+            const count = parseInt(document.getElementById('loan_count').value);
+            const loans = [];
+            
+            for (let i = 1; i <= count; i++) {
+                const bank = document.getElementById(`bank_${i}`).value;
+                const principal = parseFloat(document.getElementById(`principal_${i}`).value);
+                const rate = parseFloat(document.getElementById(`rate_${i}`).value);
+                const tenure = parseInt(document.getElementById(`tenure_${i}`).value);
+                
+                if (bank && principal > 0 && rate >= 0 && tenure > 0) {
+                    loans.push({ bank, principal, rate, tenure });
+                }
+            }
+            
+            if (loans.length < 2) {
+                showError('loan_compare_result', 'Please provide at least 2 valid loans for comparison');
+                return;
+            }
+            
+            try {
+                const response = await fetch('/loan_compare', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ loans })
+                });
+                
+                const data = await response.json();
+                
+                if (data.error) {
+                    showError('loan_compare_result', data.error);
+                    return;
+                }
+                
+                let resultHtml = `<strong>📈 Loan Comparison Results</strong><br><br>`;
+                
+                data.comparison_results.forEach((loan, index) => {
+                    const rankColor = loan.rank === 1 ? '#28a745' : loan.rank === 2 ? '#17a2b8' : '#6c757d';
+                    const rankIcon = loan.rank === 1 ? '🏆' : loan.rank === 2 ? '🥈' : loan.rank === 3 ? '🥉' : '📊';
+                    
+                    resultHtml += `
+                        <div style="margin-bottom: 15px; padding: 12px; background: rgba(255,255,255,0.1); 
+                                    border-radius: 8px; border-left: 4px solid ${rankColor};">
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <strong>${rankIcon} ${loan.bank}</strong>
+                                <span style="background: ${rankColor}; color: white; padding: 2px 8px; 
+                                             border-radius: 10px; font-size: 10px;">Rank ${loan.rank}</span>
+                            </div>
+                            <small>💰 EMI: ₹${loan.emi.toLocaleString()}/month</small><br>
+                            <small>📊 Total Payment: ₹${loan.total_payment.toLocaleString()}</small><br>
+                            <small>📈 Total Interest: ₹${loan.total_interest.toLocaleString()} (${loan.interest_percentage}%)</small><br>
+                            <small>📅 Rate: ${loan.rate}% | Tenure: ${loan.tenure_months} months</small>
+                            ${loan.best_option ? '<div style="color: #28a745; font-weight: bold; margin-top: 5px;">✅ Best Option!</div>' : ''}
+                        </div>
+                    `;
+                });
+                
+                document.getElementById('loan_compare_result').innerHTML = resultHtml;
+                resetResultStyle('loan_compare_result');
+                
+            } catch (error) {
+                showError('loan_compare_result', 'Network error occurred while comparing loans');
+            }
+        }
+        
+        async function getBankHolidays() {
+            const year = document.getElementById('holiday_year').value;
+            const month = document.getElementById('holiday_month').value;
+            
+            try {
+                let url = `/bank_holidays?year=${year}`;
+                if (month) {
+                    url += `&month=${month}`;
+                }
+                
+                const response = await fetch(url);
+                const data = await response.json();
+                
+                if (data.error) {
+                    showError('holidays_result', data.error);
+                    return;
+                }
+                
+                if (data.holidays && data.holidays.length > 0) {
+                    let resultHtml = `<strong>📅 Bank Holidays for ${data.year}</strong>`;
+                    if (data.month !== 'All') {
+                        const monthNames = ['', 'January', 'February', 'March', 'April', 'May', 'June',
+                                          'July', 'August', 'September', 'October', 'November', 'December'];
+                        resultHtml += ` - ${monthNames[data.month]}`;
+                    }
+                    resultHtml += `<br><small>Total: ${data.total_holidays} holidays</small><br><br>`;
+                    
+                    data.holidays.forEach(holiday => {
+                        const typeColor = holiday.type === 'National Holiday' ? '#dc3545' : 
+                                        holiday.type === 'Festival' ? '#ffc107' : '#17a2b8';
+                        const typeIcon = holiday.type === 'National Holiday' ? '🇮🇳' : 
+                                       holiday.type === 'Festival' ? '🎉' : '🙏';
+                        
+                        resultHtml += `
+                            <div style="margin-bottom: 12px; padding: 10px; background: rgba(255,255,255,0.1); 
+                                        border-radius: 8px; border-left: 4px solid ${typeColor};">
+                                <strong>${typeIcon} ${holiday.name}</strong><br>
+                                <small>📅 ${holiday.formatted_date} (${holiday.day_of_week})</small><br>
+                                <small style="color: ${typeColor};">Type: ${holiday.type}</small>
+                            </div>
+                        `;
+                    });
+                    
+                    document.getElementById('holidays_result').innerHTML = resultHtml;
+                    resetResultStyle('holidays_result');
+                } else {
+                    showError('holidays_result', 'No holidays found for the selected period');
+                }
+                
+            } catch (error) {
+                showError('holidays_result', 'Network error occurred while fetching holidays');
+            }
+        }
+        
+        // Initialize loan inputs on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            generateLoanInputs();
+        });
+        
+        function toggleAllTools() {
+            const toolsContainer = document.getElementById('allToolsContainer');
+            const expandIndicator = document.getElementById('expandIndicator');
+            
+            if (toolsContainer.style.display === 'none' || toolsContainer.style.display === '') {
+                // Show all tools
+                toolsContainer.style.display = 'block';
+                expandIndicator.innerHTML = '<span>▲ Click to collapse tools</span>';
+                
+                // Scroll to tools container
+                setTimeout(() => {
+                    toolsContainer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }, 100);
+            } else {
+                // Hide all tools
+                toolsContainer.style.display = 'none';
+                expandIndicator.innerHTML = '<span>▼ Click to expand all tools</span>';
+                
+                // Scroll back to top
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+        
+        async function checkCreditScoreBank() {
+            const bankName = document.getElementById('bank_name').value;
+            const accountNumber = document.getElementById('account_number').value.trim();
+            const panCard = document.getElementById('pan_card').value.trim().toUpperCase();
+            const mobileNumber = document.getElementById('mobile_number').value.trim();
+            
+            // Client-side validation
+            if (!bankName) {
+                showError('credit_result', 'Please select a bank');
+                return;
+            }
+            
+            if (!accountNumber || accountNumber.length < 9) {
+                showError('credit_result', 'Please enter a valid account number (minimum 9 digits)');
+                return;
+            }
+            
+            if (!/^[A-Z]{5}[0-9]{4}[A-Z]{1}$/.test(panCard)) {
+                showError('credit_result', 'Invalid PAN format. Use format: ABCDE1234F');
+                return;
+            }
+            
+            if (!/^[6-9][0-9]{9}$/.test(mobileNumber)) {
+                showError('credit_result', 'Invalid mobile number. Use 10-digit Indian mobile number');
+                return;
+            }
+            
+            // Show real-time authentication process
+            document.getElementById('credit_result').innerHTML = `
+                <div style="text-align: center; padding: 20px;">
+                    <div style="font-size: 2em; margin-bottom: 10px;">🔄</div>
+                    <strong>Connecting to Bank Server...</strong><br>
+                    <small>Authenticating with ${bankName}</small><br>
+                    <div style="margin-top: 10px; font-size: 0.8em; color: #666;">
+                        • Verifying account details<br>
+                        • Fetching credit score from bureau<br>
+                        • Processing real-time data
+                    </div>
+                </div>
+            `;
+            resetResultStyle('credit_result');
+            
+            try {
+                const response = await fetch('/credit_score_bank', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        bank_name: bankName,
+                        account_number: accountNumber,
+                        pan_card: panCard,
+                        mobile_number: mobileNumber
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.error) {
+                    showError('credit_result', data.error);
+                    return;
+                }
+                
+                // Display real-time credit report
+                let scoreColor = data.credit_score >= 750 ? '#28a745' : 
+                                data.credit_score >= 700 ? '#17a2b8' :
+                                data.credit_score >= 650 ? '#ffc107' : '#dc3545';
+                
+                document.getElementById('credit_result').innerHTML = `
+                    <div style="text-align: center; margin-bottom: 20px; padding: 20px; background: rgba(255,255,255,0.9); border-radius: 15px;">
+                        <div style="font-size: 3em; margin-bottom: 10px;">${data.emoji}</div>
+                        <strong style="color: ${scoreColor}; font-size: 2.2em;">${data.credit_score}</strong>
+                        <div style="color: #666; font-size: 0.9em;">out of ${data.score_range.split('-')[1]}</div>
+                        <div style="color: ${scoreColor}; font-weight: bold; margin-top: 8px; font-size: 1.2em;">${data.rating}</div>
+                        <div style="margin-top: 10px; font-size: 0.8em; color: #28a745;">
+                            ✅ ${data.verification_status}<br>
+                            🏦 Source: ${data.bureau_source}<br>
+                            🔄 ${data.data_source}
+                        </div>
+                    </div>
+                    
+                    <div style="text-align: left; line-height: 1.8;">
+                        <div style="margin-bottom: 15px; padding: 12px; background: rgba(0,0,0,0.05); border-radius: 10px;">
+                            <strong>📈 Live Credit Data</strong><br>
+                            <small>PAN: ${data.pan_card}</small><br>
+                            <small>Fetched: ${data.fetch_timestamp}</small><br>
+                            <small>Status: Real-time from ${data.bureau_source}</small>
+                        </div>
+                        
+                        <div style="margin-top: 15px; padding: 15px; background: rgba(0,0,0,0.08); border-radius: 10px;">
+                            <strong>💡 Credit Advice:</strong><br>
+                            <small>${data.advice}</small>
+                        </div>
+                        
+                        <div style="margin-top: 10px; text-align: center; font-size: 0.8em; color: #666;">
+                            🔒 Bank Server Authenticated | 🔄 Live Bureau Data
+                        </div>
+                    </div>
+                `;
+                
+                resetResultStyle('credit_result');
+                
+            } catch (error) {
+                showError('credit_result', 'Network error occurred while checking credit score');
+            }
+        }
+        
+        // Auto-format inputs
+        document.addEventListener('DOMContentLoaded', function() {
+            // PAN card formatting
+            const panInput = document.getElementById('pan_card');
+            if (panInput) {
+                panInput.addEventListener('input', function(e) {
+                    e.target.value = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '');
+                });
+            }
+            
+
+            
+            // Mobile number formatting
+            const mobileInput = document.getElementById('mobile_number');
+            if (mobileInput) {
+                mobileInput.addEventListener('input', function(e) {
+                    e.target.value = e.target.value.replace(/[^0-9]/g, '');
+                });
+            }
+            
+            // Account number formatting
+            const accountInput = document.getElementById('account_number');
+            if (accountInput) {
+                accountInput.addEventListener('input', function(e) {
+                    e.target.value = e.target.value.replace(/[^0-9]/g, '');
+                });
+            }
+        });
+
+    </script>
+</body>
+</html>
